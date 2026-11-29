@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "smoke@example.com",
+      "password": "password123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Login returns 200', () => pm.response.to.have.status(200));
+      const loginData = pm.response.json();
+      pm.test('Access token is present', () => pm.expect(loginData.accessToken).to.exist);
+      pm.environment.set('accessToken', loginData.accessToken);
+    language: text/javascript
+order: 1000

@@ -1,0 +1,21 @@
+$kind: http-request
+name: Register
+url: '{{baseUrl}}/auth/register'
+method: POST
+order: 500
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "smoke@example.com",
+      "password": "password123",
+      "fullName": "Smoke Tester"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Register returns 201', () => pm.response.to.have.status(201));
+      pm.test('User email is present', () => pm.expect(pm.response.json().email).to.exist);
+    language: text/javascript
