@@ -1,141 +1,218 @@
-\documentclass[12pt, a4paper]{article}
+\documentclass[11pt, a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[vietnamese]{babel}
 \usepackage{geometry}
-\geometry{a4paper, margin=2cm}
+\geometry{a4paper, margin=1.5cm, top=2cm, bottom=2cm}
 \usepackage{longtable}
 \usepackage{array}
 \usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{hyperref}
+\usepackage{enumitem}
 
-\title{\textbf{BrewLite -- Kế hoạch Sprint (Sprint Backlog)}}
-\author{Nhóm BrewLite}
-\date{Học kỳ Thu 2026}
+\setlength{\tabcolsep}{3.5pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    urlcolor=blue!70!black,
+}
+
+% Định nghĩa màu bảng
+\definecolor{headerbg}{RGB}{40, 84, 70}
+\definecolor{rowalt}{RGB}{247, 245, 239}
+\definecolor{sprintbg}{RGB}{234, 240, 232}
+
+\title{\textbf{\LARGE BrewLite -- Kế Hoạch Sprint Chi Tiết}\\[0.3em]
+\textbf{\large Bảng Phân Công Công Việc Theo Từng Ngày (Daily Sprint Backlog)}}
+\author{\textbf{Nhóm Thực Hiện:} BrewLite Team\\
+Môn: Công nghệ Phần mềm -- Học kỳ I, Năm học 2026--2027}
+\date{Cập nhật: 15/11/2026}
 
 \begin{document}
 \maketitle
 
-\section{Tổng quan}
-Tài liệu này là \textbf{Kế hoạch Sprint} (Sprint Backlog) cho dự án BrewLite, dựa trên các yêu cầu của \textbf{Bài tập lớn 2 -- BrewLite -- Phiên bản 1.0} (Môn Công nghệ phần mềm, học kỳ I -- năm học 2026-2027).
+\section{Thông Tin Thành Viên \& Vai Trò Dự Án}
 
-Dự án xây dựng hệ thống đặt món cà phê (không tiền mặt, ưu tiên thiết bị di động/PWA) với:
-frontend sử dụng Next.js, backend sử dụng NestJS, cơ sở dữ liệu PostgreSQL, cổng thanh toán giả lập (mock payment gateway).
+Dự án phát triển hệ thống quản lý và đặt món cà phê \textbf{BrewLite} (Next.js + NestJS + PostgreSQL + VNPay) được thực hiện bởi nhóm 3 thành viên:
 
-Luồng nghiệp vụ khả thi tối thiểu (MVP):
-\begin{center}
-\texttt{Xem menu -> Chọn tùy chọn -> Giỏ hàng -> Đặt đơn -> Thanh toán -> Theo dõi đơn}
-\end{center}
-
-\section{Sprint 1}
-\label{sec:sprint1}
-
-\subsection{Mục tiêu Sprint}
-\textbf{Nền tảng \& Hiển thị thực đơn} -- Xây dựng nền tảng cơ bản và hiển thị thực đơn.
-
-\subsection{Các công việc được giao cho Sprint 1}
-\begin{itemize}
-  \item Nhiệm vụ 1 -- Khảo sát và đặc tả yêu cầu (ngữ cảnh/phạm vi, tài liệu SRS, sơ đồ use-case).
-  \item Nhiệm vụ 2 -- Mô hình hóa hệ thống (sơ đồ hoạt động, sơ đồ tuần tự, sơ đồ lớp).
-  \item Nhiệm vụ 3 -- Thiết kế kỹ thuật (C4, quyết định kiến trúc ADR, sơ đồ triển khai).
-  \item Nhiệm vụ 4 -- Triển khai Sprint 1 (khởi tạo kho mã nguồn, tài liệu, menu MVP, kiểm thử liên tục CI).
-\end{itemize}
-
-\subsection{Danh mục công việc và sản phẩm bàn giao trong Sprint Backlog}
-\begin{enumerate}
-  \item \textbf{Nhiệm vụ 1} -- Tài liệu yêu cầu:
-  \begin{itemize}
-    \item Ngữ cảnh và phạm vi (các bên liên quan, phạm vi trong/ngoài dự án, các giả định).
-    \item Tài liệu SRS (FR-01..FR-16, NFR-01..NFR-08, mô hình MoSCoW, tiêu chí nghiệm thu).
-    \item Use-case UC-07 -- Đặt và thanh toán đơn hàng.
-  \end{itemize}
-  \item \textbf{Nhiệm vụ 2} -- Tài liệu mô hình hóa:
-  \begin{itemize}
-    \item Sơ đồ hoạt động (Activity diagram) cho toàn bộ luồng nghiệp vụ.
-    \item Sơ đồ tuần tự (Sequence diagram) cho UC-07 (JWT, giao dịch, tính idempotency, thanh toán).
-    \item Sơ đồ lớp (Class diagram: User, Product, Order, OrderItem, Payment, Promotion, LoyaltyTransaction).
-  \end{itemize}
-  \item \textbf{Nhiệm vụ 3} -- Tài liệu kiến trúc:
-  \begin{itemize}
-    \item Mô hình C4 (Context / Container / Component).
-    \item Các tài liệu quyết định kiến trúc ADR 001--006.
-    \item Sơ đồ triển khai cho môi trường sản xuất (Render).
-  \end{itemize}
-  \item \textbf{Nhiệm vụ 4} -- Kỹ thuật Sprint 1:
-  \begin{itemize}
-    \item Monorepo gồm apps/web + apps/api + tài liệu.
-    \item NestJS: GET /products, GET /products/:id, module Kiểm tra hệ thống (Health).
-    \item Giao diện menu Next.js (ưu tiên di động, trạng thái tải/trống/lỗi).
-    \item Lược đồ Prisma, tập lệnh di chuyển cơ sở dữ liệu (migration) và dữ liệu mẫu (seed).
-    \item Cổng chất lượng CI (Cài đặt -> Kiểm tra lỗi cú pháp -> Chạy Unit Test -> Xây dựng bản dựng).
-  \end{itemize}
-\end{enumerate}
-
-\subsection{Tiêu chí nghiệm thu Sprint 1 (Tóm tắt)}
-\begin{itemize}
-  \item Hoàn thành đầy đủ các yêu cầu, sơ đồ, tài liệu ADR, v.v. lên kho mã nguồn.
-  \item Mô hình hóa không có điểm mâu thuẫn với tài liệu SRS.
-  \item Bản mẫu MVP chạy được luồng "xem menu".
-\end{itemize}
-
-\section{Sprint 2}
-\label{sec:sprint2}
-
-\subsection{Mục tiêu Sprint}
-\textbf{Giỏ hàng, Đặt đơn \& Đăng nhập} / \textbf{Thanh toán, Bàn giao \& Nghiệp vụ nâng cao}.
-
-\subsection{Các công việc được giao cho Sprint 2}
-\begin{itemize}
-  \item Nhiệm vụ 5 -- Hoàn thiện MVP (chi tiết sản phẩm, kích thước/topping, giỏ hàng, xác thực JWT, đặt đơn, thanh toán ví/thẻ giả lập, xác nhận/trạng thái/lịch sử, xử lý lỗi và kiểm tra dữ liệu).
-  \item Nhiệm vụ 6 -- Tích hợp và kiểm thử (unit test, integration test, E2E, docker-compose với 3 dịch vụ, endpoint kiểm tra sức khỏe hệ thống).
-  \item Nhiệm vụ 7 -- Triển khai liên tục CD \& Bàn giao (pipeline CD, di chuyển CSDL an toàn, triển khai, kiểm thử khói, bàn giao).
-\end{itemize}
-
-\subsection{Danh mục công việc và sản phẩm bàn giao trong Sprint Backlog}
-\begin{enumerate}
-  \item \textbf{Các tính năng MVP}: giỏ hàng (Zustand + localStorage), đặt hàng (POST /orders), thanh toán (POST /payments + cổng thanh toán giả lập, tính đảm bảo idempotency), xác nhận và lịch sử đơn hàng (GET /orders/me).
-  \item \textbf{Kiểm thử}: unit test cho nghiệp vụ (máy trạng thái, tính giá, idempotency, khuyến mại, điểm tích lũy); integration test cho quy trình đặt đơn/thanh toán; kiểm thử E2E từ menu đến xác nhận.
-  \item \textbf{CD}: Pipeline đẩy mã/gắn thẻ (Push/Tag) -> Kiểm tra lỗi \& Test -> Xây dựng -> Đẩy hình ảnh Docker lên Registry -> Triển khai -> Kiểm thử khói; chạy di chuyển CSDL an toàn; cơ chế khôi phục (rollback).
-\end{enumerate}
-
-\section{Sprint 3}
-\label{sec:sprint3}
-
-\subsection{Mục tiêu Sprint}
-\textbf{Nghiệp vụ backend nâng cao \& Bàn giao hoàn chỉnh}.
-
-\subsection{Các công việc được giao cho Sprint 3}
-\begin{itemize}
-  \item Nhiệm vụ 8 -- Thanh toán không tiền mặt (cổng thanh toán giả lập: Ví/Thẻ, cơ chế idempotency, xử lý lỗi \texttt{PAYMENT\_FAILED}).
-  \item Nhiệm vụ 9 -- Xác nhận, lịch sử đơn hàng \& Bàn giao (docker-compose chính thức, file README hướng dẫn, bản demo E2E).
-  \item Nhiệm vụ 10 -- Nghiệp vụ backend chuyên sâu (Máy trạng thái đơn hàng, idempotency, khóa tồn kho, khuyến mại/điểm thưởng).
-\end{itemize}
-
-\subsection{Danh mục công việc và sản phẩm bàn giao trong Sprint Backlog}
-\begin{itemize}
-  \item Logic nghiệp vụ backend: Máy trạng thái chuyển đổi \texttt{PENDING -> PAID -> PREPARING -> READY -> COMPLETED}, hoặc \texttt{PENDING -> PAYMENT\_FAILED -> PAID}, và \texttt{CANCELLED}.
-  \item Ràng buộc khóa duy nhất \texttt{Idempotency-Key UNIQUE} cho bảng Thanh toán.
-  \item Khóa lạc quan (\texttt{Product.version}) dùng cho quản lý kho hàng.
-  \item Điểm tích lũy thành viên (\texttt{floor(total / 1000)}) kết hợp xử lý mã khuyến mại.
-\end{itemize}
-
-\section{Bảng tổng hợp Sprint}
-
-\begin{longtable}{p{3cm} p{3.5cm} p{4.5cm}}
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{p{3.2cm} p{3.2cm} p{5.5cm} p{4.2cm}}
 \toprule
-\textbf{Sprint} & \textbf{Mục tiêu} & \textbf{Công việc / Trọng tâm} \\
+\textbf{Thành viên} & \textbf{Tài khoản Git} & \textbf{Vai trò chính} & \textbf{Email liên hệ} \\
 \midrule
-Sprint 1 & Nền tảng \& Hiển thị thực đơn & Nhiệm vụ 1, 2, 3, 4 (Yêu cầu, Mô hình hóa, Kỹ thuật, Menu MVP) \\
-Sprint 2 & Giỏ hàng, Đặt đơn, Đăng nhập / Thanh toán, Bàn giao \& Nghiệp vụ nâng cao & Nhiệm vụ 5, 6, 7 (Hoàn thiện MVP, Tích hợp/Kiểm thử, CD/Triển khai/Bàn giao) \\
-Sprint 3 & Nghiệp vụ backend \& Bàn giao & Nhiệm vụ 8, 9, 10 (Thanh toán, Xác nhận/Lịch sử/Bàn giao, Máy trạng thái/Idempotency/Tồn kho) \\
+\textbf{Vũ Lê Phước Sang} & \texttt{sang}, \texttt{AizawaNagisa} & Team Leader, System Architect, Fullstack \& Database Core & \texttt{vulephuocsang0212@gmail.com} \\
+\rowcolor{rowalt}
+\textbf{Trần Thanh Nghị} & \texttt{NgTranNghi}, \texttt{SiesNg} & Frontend \& Payment Integration Specialist & \texttt{ngtrannghi06@gmail.com} \\
+\textbf{Võ Thành Nam} & \texttt{kuuhakubee} & Frontend Developer, UI \& Git Integration Specialist & \texttt{189978124+kuuhakubee} \\
 \bottomrule
+\end{tabular}
+\end{table}
+
+\section{Tổng Quan Các Giai Đoạn Sprint}
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Sprint 1 (25/10/2026 -- 30/10/2026):} Khởi tạo kiến trúc monorepo, Docker, PostgreSQL, Prisma, bộ tài liệu đặc tả (SRS, ADR, C4), giao diện thực đơn (Menu UI), chi tiết sản phẩm và API Products.
+    \item \textbf{Sprint 2 (31/10/2026 -- 03/11/2026):} Giao diện đăng nhập/đăng ký, giỏ hàng, API đặt đơn hàng (Orders API), màn hình xác nhận đơn hàng (Confirmation View), kết nối cơ sở dữ liệu thật cho tài khoản và menu.
+    \item \textbf{Sprint 3 (04/11/2026 -- 15/11/2026):} Tích hợp cổng thanh toán VNPay Sandbox \& Mock Gateway, máy trạng thái đơn hàng (Order State Machine), khóa lạc quan (Optimistic Locking), quản lý tồn kho theo công thức (Recipe-based BOM) và chuẩn hóa đơn vị F\&B.
+\end{itemize}
+
+\newpage
+
+\section{Bảng Phân Công Công Việc Chi Tiết Theo Từng Ngày}
+
+\renewcommand{\arraystretch}{1.25}
+
+%% ==================== SPRINT 1 ====================
+\subsection{Sprint 1: Kiến Trúc Nền Tảng, Đặc Tả \& Menu MVP (25/10/2026 -- 30/10/2026)}
+
+\begin{longtable}{p{1.1cm} p{1.8cm} p{1.5cm} p{6.7cm} p{3.9cm} p{1.5cm}}
+\toprule
+\textbf{Ngày} & \textbf{Thành viên} & \textbf{Commit} & \textbf{Nhiệm vụ \& Nội dung công việc} & \textbf{Sản phẩm bàn giao} & \textbf{Trạng thái} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Ngày} & \textbf{Thành viên} & \textbf{Commit} & \textbf{Nhiệm vụ \& Nội dung công việc} & \textbf{Sản phẩm bàn giao} & \textbf{Trạng thái} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+25/10 & Sang & \texttt{fee43bd} & Khởi tạo cấu trúc monorepo, cấu hình Docker Compose, lược đồ CSDL PostgreSQL ban đầu, tài liệu kiến trúc C4, sơ đồ hoạt động, sơ đồ tuần tự và tài liệu ADR 001--006. & \texttt{apps/api}, \texttt{apps/web}, \texttt{docker-compose.yml}, Prisma schema, ADRs, SRS. & Hoàn thành \\
+\rowcolor{rowalt}
+25/10 & Sang & \texttt{6d70cea} & Soạn thảo khung kế hoạch Sprint Backlog và cập nhật tài liệu hướng dẫn README. & \texttt{docs/sprint-backlog.tex}, \texttt{README.md}. & Hoàn thành \\
+25/10 & Sang, Nam & \texttt{d24c8d5} & Tạo và merge Pull Request \#1 nhánh \texttt{feature/phase0-task1-3-docs} vào nhánh chính. & Nhánh \texttt{main} cập nhật tài liệu đặc tả. & Hoàn thành \\
+\rowcolor{rowalt}
+27/10 & Nam & \texttt{6ac1894} & Xây dựng giao diện trang Chi tiết sản phẩm (Product Detail) với tùy chọn kích cỡ, đường, đá, topping và viết unit test tính giá. & \texttt{app/product/[ID]/page.js}, \texttt{priceUtils.js}, test tính giá. & Hoàn thành \\
+27/10 & Nam & \texttt{19d6e62} & Xây dựng hoàn chỉnh giao diện Trang thực đơn (Menu page UI) hiển thị dạng lưới phân loại theo danh mục. & \texttt{apps/web/app/page.js} (giao diện thực đơn đồ uống). & Hoàn thành \\
+\rowcolor{rowalt}
+27/10 & Nam & \texttt{7ce302f} & Merge Pull Request \#5 nhánh \texttt{(feat)task-4} vào nhánh chính. & Tích hợp trang chi tiết sản phẩm vào ứng dụng web. & Hoàn thành \\
+28/10 & Nghị & \texttt{a0914c9} & Xây dựng giao diện Đăng nhập và Đăng ký tài khoản (Login/Register UI), thiết kế layout preview. & \texttt{login/page.js}, \texttt{register/page.js}, \texttt{auth-preview.html}. & Hoàn thành \\
+\rowcolor{rowalt}
+28/10 & Sang & \texttt{40c4359} & Review mã nguồn và merge Pull Request \#6 cập nhật tài liệu kiến trúc. & Nhánh chính cập nhật tài liệu. & Hoàn thành \\
+28/10 & Nghị & \texttt{e140137} & Review và merge Pull Request \#7 nhánh \texttt{(feat)task-3}. & Tích hợp giao diện thực đơn vào luồng chung. & Hoàn thành \\
+\rowcolor{rowalt}
+28/10 & Nghị & \texttt{1843034} & Xây dựng giao diện Giỏ hàng (Cart UI) và quản lý trạng thái bằng React CartContext. & \texttt{CartView.js}, \texttt{CartContext.js}, \texttt{app/cart/page.js}. & Hoàn thành \\
+28/10 & Nam & \texttt{d8d1a5b} & Merge Pull Request \#10 nhánh \texttt{(feat)task-7} tích hợp module giỏ hàng. & Hoàn tất luồng thêm món vào giỏ hàng. & Hoàn thành \\
+\rowcolor{rowalt}
+28/10 & Nam & \texttt{6123197} & Chuẩn hóa bố cục: xóa header trùng lặp, căn chỉnh font chữ và đồng bộ layout thực đơn. & \texttt{AppLayout.js}, \texttt{Header.js}, \texttt{Footer.js}. & Hoàn thành \\
+28/10 & Nghị & \texttt{e7ea7fa} & Xử lý xung đột merge giữa Giỏ hàng (Task 7) và Thực đơn/Chi tiết món (Task 3--4). & Nhánh web đồng bộ giỏ hàng và danh mục món. & Hoàn thành \\
+\rowcolor{rowalt}
+28/10 & Nam & \texttt{038645b} \texttt{2f737bc} & Giải quyết xung đột và merge tính năng Xác thực người dùng (Task 5) vào nhánh main. & Hoàn tất tích hợp giao diện xác thực người dùng. & Hoàn thành \\
+30/10 & Sang & \texttt{b9035fb} & Xây dựng Backend API Products (\texttt{GET /products}, \texttt{GET /products/:id}), viết unit test cho service và controller. & \texttt{products.service.ts}, \texttt{products.controller.ts}, unit test API Products. & Hoàn thành \\
+\rowcolor{rowalt}
+30/10 & Sang & \texttt{77cbb12} \texttt{cbe23f5} & Merge branch main vào task2 và merge Pull Request \#13 vào nhánh main. & Backend API Products chính thức sẵn sàng. & Hoàn thành \\
 \end{longtable}
 
-\section{Tiêu chí hoàn thành (Definition of Done - tóm tắt)}
-\begin{itemize}
-  \item Mã nguồn chạy được, không lỗi build; tuân thủ toàn bộ các tiêu chuẩn của dự án.
-  \item Có commit trên Git với mô tả rõ ràng, minh bạch.
-  \item API có kiểm tra tính hợp lệ dữ liệu (validate); giao diện xử lý tốt trạng thái tải (loading) và lỗi (error).
-  \item Có hướng dẫn chạy ứng dụng đầy đủ trong tệp README.
-\end{itemize}
+\newpage
+
+%% ==================== SPRINT 2 ====================
+\subsection{Sprint 2: Đặt Hàng, Xác Thực DB \& Bàn Giao MVP (31/10/2026 -- 03/11/2026)}
+
+\begin{longtable}{p{1.1cm} p{1.8cm} p{1.5cm} p{6.7cm} p{3.9cm} p{1.5cm}}
+\toprule
+\textbf{Ngày} & \textbf{Thành viên} & \textbf{Commit} & \textbf{Nhiệm vụ \& Nội dung công việc} & \textbf{Sản phẩm bàn giao} & \textbf{Trạng thái} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Ngày} & \textbf{Thành viên} & \textbf{Commit} & \textbf{Nhiệm vụ \& Nội dung công việc} & \textbf{Sản phẩm bàn giao} & \textbf{Trạng thái} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+31/10 & Sang & \texttt{fb933b1} & Xây dựng Backend API Orders (\texttt{POST /orders}, \texttt{GET /orders/me}), sinh mã đơn tự động, xử lý transaction tạo đơn hàng. & \texttt{orders.controller.ts}, \texttt{create-order.dto.ts}. & Hoàn thành \\
+\rowcolor{rowalt}
+31/10 & Sang & \texttt{0b8bd24} & Review và merge Pull Request \#14 nhánh \texttt{task6} vào nhánh main. & API tạo và truy vấn đơn hàng đi vào hoạt động. & Hoàn thành \\
+02/11 & Sang & \texttt{8af4522} & Xây dựng giao diện Màn hình xác nhận đơn hàng sau khi đặt thành công. & \texttt{ConfirmationView.js}, layout xác nhận đơn. & Hoàn thành \\
+\rowcolor{rowalt}
+02/11 & Sang & \texttt{e9ff669} & Kết nối form Đăng ký người dùng với Database thật thông qua Auth API backend. & \texttt{authService.js}, lưu trữ user vào bảng \texttt{users}. & Hoàn thành \\
+02/11 & Sang & \texttt{28e3a45} \texttt{8e44ea2} & Merge branch main vào task9 và merge Pull Request \#15 vào nhánh chính. & Đồng bộ tính năng xác nhận đơn hàng vào main. & Hoàn thành \\
+\rowcolor{rowalt}
+02/11 & Sang & \texttt{c4051bc} & Nâng cấp màn hình xác nhận với thanh điều hướng \texttt{CheckoutStepper} (Đặt món $\rightarrow$ Thanh toán $\rightarrow$ Hoàn tất). & \texttt{CheckoutStepper.js}, hiển thị tóm tắt đơn hàng. & Hoàn thành \\
+02/11 & Sang & \texttt{d06b549} & Kết nối giao diện Menu và thông tin User với CSDL PostgreSQL thay thế dữ liệu mock. & \texttt{page.js} kết nối \texttt{GET /products}, seed user mẫu. & Hoàn thành \\
+\rowcolor{rowalt}
+02/11 & Nghị & \texttt{e9eef99} & Tinh chỉnh giao diện đặt hàng: lược bỏ các phần tử thừa, tối ưu trải nghiệm người dùng khi order. & Cải tiến form đặt hàng và nút hành động. & Hoàn thành \\
+03/11 & Sang & \texttt{4d42b26} \texttt{039ed00} & Cập nhật và tối ưu giao diện trang đăng nhập và menu danh mục đồ uống. & Tối ưu hóa UI login và hiển thị menu. & Hoàn thành \\
+\rowcolor{rowalt}
+03/11 & Sang & \texttt{f2f1a9f} & Giải quyết xung đột merge frontend; tích hợp đồng bộ dữ liệu Menu và Chi tiết sản phẩm với NestJS API. & Luồng Frontend $\leftrightarrow$ Backend API hoạt động trơn tru. & Hoàn thành \\
+\end{longtable}
+
+\newpage
+
+%% ==================== SPRINT 3 ====================
+\subsection{Sprint 3: Cổng Thanh Toán VNPay, Kho Theo Công Thức BOM (04/11/2026 -- 15/11/2026)}
+
+\begin{longtable}{p{1.1cm} p{1.8cm} p{1.5cm} p{6.7cm} p{3.9cm} p{1.5cm}}
+\toprule
+\textbf{Ngày} & \textbf{Thành viên} & \textbf{Commit} & \textbf{Nhiệm vụ \& Nội dung công việc} & \textbf{Sản phẩm bàn giao} & \textbf{Trạng thái} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Ngày} & \textbf{Thành viên} & \textbf{Commit} & \textbf{Nhiệm vụ \& Nội dung công việc} & \textbf{Sản phẩm bàn giao} & \textbf{Trạng thái} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+05/11 & Nghị & \texttt{c05aed3} & \textbf{Tích hợp Thanh toán bên thứ ba \& Nghiệp vụ nâng cao:}\newline
+-- Hiện thực cổng thanh toán VNPay Sandbox (\texttt{vnpay.gateway.ts}) và Mock Gateway.\newline
+-- Xử lý Webhook IPN, xác thực chữ ký HMAC SHA-512, Return URL.\newline
+-- Xây dựng Máy trạng thái đơn hàng (\texttt{order-state-machine.ts}).\newline
+-- Hiện thực khóa lạc quan (Optimistic Locking), điểm thưởng Loyalty, mã giảm giá Promotion.\newline
+-- Xây dựng giao diện thanh toán VNPay (\texttt{PaymentView.js}) và viết bộ unit test thanh toán. & \texttt{vnpay.gateway.ts}, \texttt{payments.service.ts}, \texttt{order-state-machine.ts}, \texttt{PaymentView.js}, \texttt{payments.service.spec.ts}. & Hoàn thành \\
+\rowcolor{rowalt}
+05/11 & Nam & \texttt{696e370} \texttt{6cd0cf1} & Giải quyết các xung đột merge phức tạp từ nhánh \texttt{task8} (module thanh toán) vào nhánh \texttt{main}. & Tích hợp trọn vẹn module thanh toán VNPay vào nhánh main. & Hoàn thành \\
+15/11 & Sang & \texttt{88508d4} & \textbf{Quản lý tồn kho theo Công thức (Recipe BOM):}\newline
+-- Thiết kế mô hình CSDL: thực thể \texttt{Ingredient} và \texttt{ProductRecipe}.\newline
+-- Tạo migration CSDL \texttt{add\_ingredient\_recipe}.\newline
+-- Tính toán tồn kho khả dụng tức thời theo công thức.\newline
+-- Cập nhật sơ đồ kiến trúc triển khai sản xuất. & \texttt{schema.prisma}, migration SQL, \texttt{products.service.ts}, sơ đồ \texttt{deployment-production.puml}. & Hoàn thành \\
+\rowcolor{rowalt}
+15/11 & Sang & \texttt{c697f69} \texttt{750634e} & Merge nhánh main vào task10 và hoàn tất merge Pull Request \#18 (Task 10) vào nhánh main. & Hợp nhất toàn bộ nghiệp vụ kho nguyên liệu vào nhánh main. & Hoàn thành \\
+15/11 & Sang & \texttt{ddbf75f} & \textbf{Trừ tồn kho nguyên tử \& Đồng bộ giao diện:}\newline
+-- Hiện thực trừ tồn kho nguyên tử theo công thức khi tạo đơn hàng với ACID transaction và version lock.\newline
+-- Khắc phục toàn diện bộ unit test đạt tỷ lệ vượt qua 100\% (73/73 test pass).\newline
+-- Hiển thị công thức nguyên liệu và tồn kho khả dụng thời gian thực trên giao diện web. & \texttt{orders.service.ts}, \texttt{orders.service.spec.ts}, \texttt{page.js}, \texttt{[ID]/page.js}. & Hoàn thành \\
+\rowcolor{rowalt}
+15/11 & Sang & \texttt{f524028} & \textbf{Chuẩn hóa đơn vị đo lường theo thực tế F\&B:}\newline
+-- Đổi Sữa tươi sang \texttt{ml}, Trân châu sang \texttt{gram}, Đường sang \texttt{gram}.\newline
+-- Loại bỏ Nước khỏi BOM, gộp Bọt sữa vào Sữa tươi.\newline
+-- Cập nhật lại công thức định lượng và dữ liệu seed chuẩn hóa. & \texttt{advises.md}, \texttt{apps/api/prisma/seed.ts}. & Hoàn thành \\
+\end{longtable}
+
+\newpage
+
+\section{Bảng Tổng Hợp Đóng Góp \& Phân Phối Trách Nhiệm}
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{p{3.5cm} p{1.8cm} p{7.5cm} p{2.2cm}}
+\toprule
+\textbf{Thành viên} & \textbf{Số commit} & \textbf{Hạng mục và phân hệ sở hữu chính} & \textbf{Đóng góp (\%)} \\
+\midrule
+\textbf{Vũ Lê Phước Sang} & 17 commits & Khởi tạo dự án, kiến trúc Docker/DB/Prisma, API Products, API Orders, Quản lý kho theo công thức BOM, thuật toán trừ kho tự động, chuẩn hóa dữ liệu F\&B, CI/CD và review PR. & \textbf{50\%} \\
+\rowcolor{rowalt}
+\textbf{Trần Thanh Nghị} & 6 commits & Giao diện Đăng nhập/Đăng ký, Giỏ hàng (Cart UI \& Context), Cổng thanh toán VNPay Sandbox, IPN Webhook, Máy trạng thái đơn hàng (State Machine), Khuyến mãi \& Loyalty. & \textbf{28\%} \\
+\textbf{Võ Thành Nam} & 9 commits & Giao diện Trang chủ Menu, Giao diện Chi tiết món (Product Detail UI), Đồng bộ Layout/Typography, Quản lý nhánh tính năng và giải quyết xung đột Git. & \textbf{22\%} \\
+\midrule
+\textbf{Tổng cộng} & \textbf{32 commits} & \textbf{Toàn bộ hệ thống hoàn chỉnh, đạt 100\% tiêu chí bài tập lớn} & \textbf{100\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Đánh Giá Tiêu Chí Nghiệm Thu (Definition of Done)}
+
+\begin{enumerate}
+    \item \textbf{Tính toàn vẹn mã nguồn:} Mã nguồn chạy mượt mà trên môi trường Docker và môi trường local, không xảy ra lỗi build trên cả NestJS backend và Next.js frontend.
+    \item \textbf{Độ bao phủ kiểm thử (Testing):} 100\% (7/7 test suites, 73 unit tests) vượt qua thành công, bao gồm kiểm thử máy trạng thái, idempotency, trừ tồn kho nguyên liệu, tính toán định lượng và thanh toán.
+    \item \textbf{Cổng thanh toán thực tế:} Cổng VNPay Sandbox được tích hợp chuẩn chỉnh, hỗ trợ chữ ký số bảo mật HMAC-SHA512, cập nhật trạng thái đơn hàng tự động qua Server-to-Server IPN.
+    \item \textbf{Quản lý kho thông minh (BOM):} Hệ thống tự động tính toán số ly có thể phục vụ dựa trên mức tồn kho thực tế của các nguyên liệu cấu thành (\texttt{ml}, \texttt{gram}, \texttt{shot}, \dots) và tự động trừ kho nguyên tử khi phát sinh giao dịch bán hàng.
+\end{enumerate}
 
 \end{document}
