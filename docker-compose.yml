@@ -26,6 +26,7 @@ services:
     build:
       context: ./apps/api
       dockerfile: Dockerfile
+      network: host
     container_name: brewlite_api
     environment:
       - NODE_ENV=production
@@ -56,6 +57,7 @@ services:
     build:
       context: ./apps/web
       dockerfile: Dockerfile
+      network: host
     container_name: brewlite_web
     environment:
       - NODE_ENV=production

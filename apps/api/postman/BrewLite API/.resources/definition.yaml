@@ -1,0 +1,5 @@
+$kind: collection
+description: "BrewLite Backend API - Postman collection cho smoke test luong ton kho (recipe-based stock): tao don, tru ton kho san pham + nguyen ngieu theo cong thuc."
+variables:
+  baseUrl: http://localhost:4000
+  accessToken: ""

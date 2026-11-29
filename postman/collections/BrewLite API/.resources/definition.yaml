@@ -1,0 +1,9 @@
+$kind: collection
+name: BrewLite API
+description: |-
+  API collection for the BrewLite coffee ordering app.
+  Covers Health, Auth, Products, and Orders endpoints.
+  Base URL: {{baseUrl}} (default: http://localhost:4000)
+variables:
+  - key: baseUrl
+    value: 'http://localhost:4000'

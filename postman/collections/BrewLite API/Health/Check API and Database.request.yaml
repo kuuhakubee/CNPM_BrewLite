@@ -1,0 +1,11 @@
+$kind: http-request
+description: Kiem tra API + PostgreSQL (mong den gio doi voi HTTP 200 va database = up).
+url: "{{baseUrl}}/health"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Health check returns 200', () => pm.response.to.have.status(200));
+      pm.test('Database is up', () => pm.expect(pm.response.json().database).to.eql('up'));
+    language: text/javascript
+order: 1000

@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: b95af0b1-3580-48c0-85da-c6a0de92344e
+
+localResources:
+  collections:
+    - ../apps/api/postman/BrewLite API
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/BrewLite API: d7bfb07b-8bbb-4acc-9879-f97280d9b75d
